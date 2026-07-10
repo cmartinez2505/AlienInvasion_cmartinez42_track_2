@@ -3,6 +3,7 @@
 import sys
 import pygame
 from settings import Settings
+from ship import Ship
 
 class AlienInvasion:
     """The class that handles the screen window and the main game loop"""
@@ -25,6 +26,8 @@ class AlienInvasion:
         self.running = True
         self.clock = pygame.time.Clock()
 
+        self.ship = Ship(self)
+
     def run_game(self):
             """The main loop for the game"""
             while self.running:
@@ -33,7 +36,9 @@ class AlienInvasion:
                         self.running = False
                         pygame.quit()
                         sys.exit()
+
                 self.screen.blit(self.bg, (0,0))
+                self.ship.draw()
                 pygame.display.flip()
                 self.clock.tick(self.settings.FPS)
 if __name__ == '__main__':
