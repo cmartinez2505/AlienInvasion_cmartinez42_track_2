@@ -1,5 +1,30 @@
+"""Module for managing game behavior"""
+
 import sys
 import pygame
 
+class AlienInvasion:
+    """The class that handles the screen window and the main game loop"""
+
+    def __init__(self):
+        """Turns on game engine and prepares the screen window"""
+        pygame.init()
+
+        self.screen = pygame.display.set_mode((1200,800))
+        pygame.display.set_caption("Alien Invasion")
+
+        self.running = True
+
+    def run_game(self):
+            """The main loop for the game"""
+            while self.running:
+                for event in pygame.event.get():
+                    if event.type == pygame.QUIT:
+                        self.running = False
+                        pygame.quit()
+                        sys.exit()
+
+                pygame.display.flip()
 if __name__ == '__main__':
-    pass
+    ai = AlienInvasion()
+    ai.run_game()
