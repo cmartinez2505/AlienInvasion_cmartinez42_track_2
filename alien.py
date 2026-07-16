@@ -1,0 +1,37 @@
+"""Module in charge of creating and managing aliens"""
+import pygame
+from pygame.sprite import Sprite
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from alien_invasion import AlienInvasion
+
+class Alien(Sprite):
+    """This class manages a single alien"""
+    def __init__(self, game: 'AlienInvasion', x: float, y: float):
+        """This sets up a aliens image, size, and starting position"""
+        super().__init__()
+        
+        self.screen = game.screen
+        self.boundaries = game.screen.get_rect()
+        self.settings = game.settings
+
+        self.image = pygame.image.load(self.settings.alien_file)
+        self.image = pygame.transform.scale(self.image, 
+            (self.settings.alien_w, self.settings.alien_h)
+            )
+        
+        self.rect = self.image.get_rect()
+        self.rect.x = x
+        self.rect.y = y
+
+        #self.y = float(self.rect.y)
+
+    def update(self):
+        """Update the alien's position as it moves across or down the screen"""
+        pass
+        
+
+    def draw_alien(self):
+        """Displays the alien image on the game screen"""
+        self.screen.blit(self.image, self.rect)      
