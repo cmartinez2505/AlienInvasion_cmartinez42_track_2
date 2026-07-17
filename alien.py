@@ -31,8 +31,16 @@ class Alien(Sprite):
     def update(self):
         """Update the alien's position as it moves across or down the screen"""
         temp_speed = self.settings.fleet_speed
-        self.x += temp_speed
+
+        if self.check_edges():
+            self.settings.fleet_direction *= -1
+
+        self.x += temp_speed * self.settings.fleet_direction
         self.rect.x = self.x
+
+    def check_edges(self):
+        """Return True if the alien has hit either the left or right edge of the screen"""
+        return (self.rect.right >= self.boundaries.right or self.rect.left <= self.boundaries.left)
         
 
     def draw_alien(self):
