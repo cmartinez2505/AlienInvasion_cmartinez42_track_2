@@ -34,12 +34,14 @@ class Alien(Sprite):
 
         if self.check_edges():
             self.settings.fleet_direction *= -1
+            self.y +=self.settings.fleet_drop_speed
 
         self.x += temp_speed * self.settings.fleet_direction
         self.rect.x = self.x
+        self.rect.y = self.y
 
     def check_edges(self):
-        """Return True if the alien has hit either the left or right edge of the screen"""
+        """Return if the alien has hit either the left or right edge of the screen"""
         return (self.rect.right >= self.boundaries.right or self.rect.left <= self.boundaries.left)
         
 
