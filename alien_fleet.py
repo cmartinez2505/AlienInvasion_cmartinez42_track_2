@@ -33,6 +33,7 @@ class AlienFleet:
         self._create_rectangle_fleet(alien_w, alien_h, fleet_w, fleet_h, x_offset, y_offset)
 
     def _create_rectangle_fleet(self, alien_w, alien_h, fleet_w, fleet_h, x_offset, y_offset):
+        """Loop through rows and columns to create a pattern of aliens with spaces between them"""
         for row in range(fleet_h):
             for col in range(fleet_w):
                 current_x = alien_w * col + x_offset
@@ -42,6 +43,7 @@ class AlienFleet:
                 self._create_alien(current_x, current_y)
 
     def calculate_offsets(self, alien_w, alien_h, screen_w, fleet_w, fleet_h):
+        """Find the empty space around the fleet so we can center it perfectly in the top half of the screen"""
         half_screen = self.settings.screen_h//2
         fleet_horizontal_space = fleet_w * alien_w
         fleet_vertical_space = fleet_h * alien_h
@@ -50,7 +52,7 @@ class AlienFleet:
         return x_offset,y_offset
 
     def calculate_fleet_size(self, alien_w, screen_w, alien_h, screen_h):
-        """Finds out how many aliens fit across the screen width as an odd number"""
+        """Finds out how many aliens fit across the screen width and height"""
         fleet_w = (screen_w//alien_w)
         fleet_h = ((screen_h /2)//alien_h)
 
@@ -71,6 +73,25 @@ class AlienFleet:
         new_alien = Alien(self, current_x, current_y)
 
         self.fleet.add(new_alien)
+
+    def _check_fleet_edges(self):
+        """Check if any alien has hit the left or right wall. If one does, it makes the whole fleet drop down and turn around"""
+        alien: Alien
+        for alien in self.fleet:
+            if alien.check_edges():
+                self._drop_alien_fleet()
+                self.fleet_direction *= -1
+                break
+
+    def _drop_alien_fleet(self):
+        """Move every alien down the screen when the fleet hits a side wall"""
+        for alien in self.fleet:
+            alien.y += self.fleet_drop_speed
+
+    def update_fleet(self):
+        """Check if the fleet needs to drop and turn, then it moves all the aliens forward"""
+        self._check_fleet_edges()
+        self.fleet.update()
 
     def draw(self):
         """Go through all the aliens in the fleet and draw each one on the screen"""

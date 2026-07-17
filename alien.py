@@ -11,11 +11,11 @@ class Alien(Sprite):
     def __init__(self, fleet: 'AlienFleet', x: float, y: float):
         """This sets up a aliens image, size, and starting position"""
         super().__init__()
-        
+        self.fleet = fleet
         self.screen = fleet.game.screen
         self.boundaries = fleet.game.screen.get_rect()
         self.settings = fleet.game.settings
-        
+
         self.image = pygame.image.load(self.settings.alien_file)
         self.image = pygame.transform.scale(self.image, 
             (self.settings.alien_w, self.settings.alien_h)
@@ -32,11 +32,9 @@ class Alien(Sprite):
         """Update the alien's position as it moves across or down the screen"""
         temp_speed = self.settings.fleet_speed
 
-        if self.check_edges():
-            self.settings.fleet_direction *= -1
-            self.y +=self.settings.fleet_drop_speed
 
-        self.x += temp_speed * self.settings.fleet_direction
+
+        self.x += temp_speed * self.fleet.fleet_direction
         self.rect.x = self.x
         self.rect.y = self.y
 
