@@ -98,3 +98,16 @@ class AlienFleet:
         alien: 'Alien'
         for alien in self.fleet:
             alien.draw_alien()  
+
+    def check_collisions(self, other_group):
+        """Checks if any aliens collide with another sprite and delete them if they do"""
+        return pygame.sprite.groupcollide(self.fleet, other_group, True, True)
+    
+    def check_fleet_bottom(self):
+        """Checks if any alien in the fleet has reached the bottom of the game screen"""
+        alien: Alien
+        for alien in self.fleet:
+            if alien.rect.bottom >= self.settings.screen_h:
+                return True
+        return False
+        
