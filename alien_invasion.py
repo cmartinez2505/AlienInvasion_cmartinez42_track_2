@@ -56,7 +56,7 @@ class AlienInvasion:
             self._reset_level()
             
         #Subtract one life if possible
-        
+
         #check collisions for aliens and bottom of screen
         if self.alien_fleet.check_fleet_bottom():
             self._reset_level()
@@ -65,7 +65,11 @@ class AlienInvasion:
         if collisions:
             self.impact_sound.play()
             self.impact_sound.fadeout(500)
-      
+
+        if self.alien_fleet.check_destroyed_status():
+            self._reset_level()
+            
+    
         
 
     def _reset_level(self):
