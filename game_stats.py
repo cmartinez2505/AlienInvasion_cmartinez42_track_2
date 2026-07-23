@@ -79,7 +79,7 @@ class GameStats():
     def update_level(self):
         """Increase the game level number by one when a alien fleet is destroyed"""
         self.level += 1
-       # print(self.level)
+        print(self.level)
 
 
 
