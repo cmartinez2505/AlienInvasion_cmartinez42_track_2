@@ -1,4 +1,4 @@
-"""Module that creates the players spaceship"""
+"""Module that creates the players character"""
 import pygame
 from typing import TYPE_CHECKING
 
@@ -7,10 +7,10 @@ if TYPE_CHECKING:
     from arsenal import Arsenal
 
 class Ship:
-    """The class to manage everything about the players spaceship"""
+    """The class to manage everything about the players avatar"""
     
     def __init__(self, game: 'AlienInvasion', arsenal: 'Arsenal'):
-        """Set up the ships starting position, image, and size"""
+        """Set up the characters starting position, image, and size"""
         self.game = game
         self.settings = game.settings
         self.screen = game.screen 
@@ -28,17 +28,17 @@ class Ship:
         self.arsenal = arsenal
 
     def _center_ship(self):
-        """Places the spaceship back at the bottom center of the screen"""
+        """Places the character back at the bottom center of the screen"""
         self.rect.midbottom = self.boundaries.midbottom
         self.x = float(self.rect.x)
 
     def update(self):
-        """Updating the position of the ship"""
+        """Updating the position of the character"""
         self._update_ship_movement()
         self.arsenal.update_arsenal()
 
     def _update_ship_movement(self):
-        """Move the ship based on which keys are held down"""
+        """Move the character based on which keys are held down"""
         temp_speed = self.settings.ship_speed
         if self.moving_right and self.rect.right < self.boundaries.right:
             self.x += temp_speed
@@ -49,7 +49,7 @@ class Ship:
 
 
     def draw(self):
-        """Draws the spaceship on the screen"""
+        """Draws the character on the screen"""
         self.arsenal.draw()
         self.screen.blit(self.image, self.rect)
 

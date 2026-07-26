@@ -100,13 +100,13 @@ class AlienInvasion:
         
 
     def _reset_level(self):
-        """Clears all bullets and aliens from the screen, then makes a new fleet"""
+        """Clears all bullets from the screen"""
         self.ship.arsenal.arsenal.empty()
         # self.alien_fleet.fleet.empty()
         # self.alien_fleet.create_fleet()    
 
     def restart_game(self):
-        """Reset the game level, center the ship, start active play, and hide the mouse cursor"""
+        """Reset the game level, center the character, start active play, and hide the mouse cursor"""
         # self.settings.initialize_dynamic_settings()
         # self.game_stats.reset_stats()
         # self.HUD.update_scores()
@@ -118,7 +118,7 @@ class AlienInvasion:
 
 
     def _update_screen(self):
-        """Draw the background, the ship, and all aliens then it will display the window"""
+        """Draw the background and the character"""
         self.screen.blit(self.bg, (0,0))
         self.ship.draw()
         # self.alien_fleet.draw()
@@ -152,14 +152,14 @@ class AlienInvasion:
     #         self.restart_game()
 
     def _check_keyup_events(self, event):
-        """Stops moving the ship when the player lets go of the key"""
+        """Stops moving the character when the player lets go of the key"""
         if event.key == pygame.K_RIGHT:
             self.ship.moving_right = False
         elif event.key == pygame.K_LEFT:
             self.ship.moving_left = False            
 
     def _check_keydown_events(self, event):
-        """Starts moving the ship or quits the game when the key is pressed down"""
+        """Starts moving the character or quits the game when the key is pressed down"""
         if event.key == pygame.K_RIGHT:
             self.ship.moving_right = True
         elif event.key == pygame.K_LEFT:
