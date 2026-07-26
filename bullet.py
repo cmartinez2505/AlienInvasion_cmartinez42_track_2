@@ -1,3 +1,12 @@
+"""
+Program Name: Survivor vs Monsters (Alien Invasion Project Reskined)
+Author: Chris Martinez
+Purpose: Manages a single bullet's creation, image, position, and movement.
+Starter Code Info: Course starter repository provided by Professor Gabriel Walters.
+Date: July 26, 2026
+"""
+
+
 """Module in charge of creating and updating bullets"""
 import pygame
 from pygame.sprite import Sprite

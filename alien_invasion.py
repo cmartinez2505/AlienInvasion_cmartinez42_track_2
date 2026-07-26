@@ -1,3 +1,12 @@
+"""
+Program Name: Survivor vs Monsters (Alien Invasion Project Reskined)
+Author: Chris Martinez
+Purpose: Handles the core game main game loop, event handling, and screen updates.
+Starter Code Info: Forked from the course starter repository provided by Professor Gabriel Walters.
+Date: July 26, 2026
+"""
+
+
 """Module for managing game behavior"""
 
 import sys

@@ -1,3 +1,12 @@
+"""
+Program Name: Survivor vs Monsters (Alien Invasion Project)
+Author: Chris Martinez
+Purpose: Manages the player character's avatar, position, movement logic, and weapon firing.
+Starter Code Info: Course starter repository provided by Professor Gabriel Walters.
+Date: July 26, 2026
+"""
+
+
 """Module that creates the players character"""
 import pygame
 from typing import TYPE_CHECKING

@@ -1,3 +1,12 @@
+"""
+Program Name: Survivor vs Monsters (Alien Invasion Project Reskined)
+Author: Chris Martinez
+Purpose: Manages the weapon system, creating, updating, drawing, and cleaning up bullets fired by the character.
+Starter Code Info: Course starter repository provided by Professor Gabriel Walters.
+Date: July 26, 2026
+"""
+
+
 """Module to manage the bullets fired by the ship"""
 import pygame
 from typing import TYPE_CHECKING
