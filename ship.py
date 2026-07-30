@@ -66,10 +66,10 @@ class Ship:
         """Tells the system to shoot a bullet"""
         return self.arsenal.fire_bullet()
     
-    # def check_collisions(self, other_group):
-    #     """Checks if any alien has run into the player's spaceship and resets its position if it is true"""
-    #     if pygame.sprite.spritecollideany(self, other_group):
-    #         self._center_ship()
-    #         return True
-    #     return False
+    def check_collisions(self, other_group):
+        """Checks if any alien has run into the player's spaceship and resets its position if it is true"""
+        if pygame.sprite.spritecollideany(self, other_group):
+            self._center_ship()
+            return True
+        return False
         

@@ -16,8 +16,8 @@ from settings import Settings
 from ship import Ship
 from arsenal import Arsenal
 
-# # from alien import Alien
-# from alien_fleet import AlienFleet
+from alien import Alien
+from alien_fleet import AlienFleet
 # from time import sleep
 # from button import Button
 # from hud import HUD
@@ -54,8 +54,8 @@ class AlienInvasion:
         # self.impact_sound.set_volume(0.7)
 
         self.ship = Ship(self, Arsenal(self))
-        # self.alien_fleet = AlienFleet(self)
-        # self.alien_fleet.create_fleet()
+        self.alien_fleet = AlienFleet(self)
+        self.alien_fleet.create_fleet()
         # self.play_button = Button(self, 'Play')
         self.game_active = True
 
@@ -65,32 +65,38 @@ class AlienInvasion:
                 self._check_events()
                 if self.game_active:
                     self.ship.update()
-                    # self.alien_fleet.update_fleet()
-                    # self._check_collisions()
+                    self.alien_fleet.update_fleet()
+                    self._check_collisions()
                 self._update_screen()
                 self.clock.tick(self.settings.FPS)
 
-    # def _check_collisions(self):
-    #     """Handles all game collisions"""
-    #     if self.ship.check_collisions(self.alien_fleet.fleet):
-    #         self._check_game_status()
+    def _check_collisions(self):
+         """Handles all game collisions"""
+         if self.ship.check_collisions(self.alien_fleet.fleet):
+             #Will uncomment the self._check_game_status() in milestone 3 and delete self._reset_level()
+             self._reset_level()
+    #        self._check_game_status()
             
     #     #Subtract one life if possible
 
     #     #check collisions for aliens and bottom of screen
-    #     if self.alien_fleet.check_fleet_bottom():
-    #         self._check_game_status()
-    #     #Check collisions of projectiles and aliens
-    #     collisions = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
-    #     if collisions:
+         if self.alien_fleet.check_fleet_bottom():
+             #will uncomment self._check_game_status() in milestone 3 and will delete self._reset_level()
+             #self._check_game_status()
+             self._reset_level()
+
+        #Check collisions of projectiles and aliens
+         collisions = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
+         if collisions:
+            pass
     #         self.impact_sound.play()
     #         self.impact_sound.fadeout(500)
     #         self.game_stats.update(collisions)
     #         self.HUD.update_scores()
 
-    #     if self.alien_fleet.check_destroyed_status():
-    #         self._reset_level()
-    #         self.settings.increase_difficulty()
+         if self.alien_fleet.check_destroyed_status():
+             self._reset_level()
+             self.settings.increase_difficulty()
     #         #Update game stats level
     #         self.game_stats.update_level()
     #         #Update HUD view
@@ -111,8 +117,8 @@ class AlienInvasion:
     def _reset_level(self):
         """Clears all bullets from the screen"""
         self.ship.arsenal.arsenal.empty()
-        # self.alien_fleet.fleet.empty()
-        # self.alien_fleet.create_fleet()    
+        self.alien_fleet.fleet.empty()
+        self.alien_fleet.create_fleet()    
 
     def restart_game(self):
         """Reset the game level, center the character, start active play, and hide the mouse cursor"""
@@ -130,7 +136,7 @@ class AlienInvasion:
         """Draw the background and the character"""
         self.screen.blit(self.bg, (0,0))
         self.ship.draw()
-        # self.alien_fleet.draw()
+        self.alien_fleet.draw()
         # self.HUD.draw()
 
         # if not self.game_active:
