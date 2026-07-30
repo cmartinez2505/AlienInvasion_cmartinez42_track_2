@@ -33,14 +33,16 @@ class AlienFleet:
         self._create_rectangle_fleet(alien_w, alien_h, fleet_w, fleet_h, x_offset, y_offset)
 
     def _create_rectangle_fleet(self, alien_w, alien_h, fleet_w, fleet_h, x_offset, y_offset):
-        """Loop through rows and columns to create a pattern of aliens with spaces between them"""
+        """Loop through rows and columns to create a pattern of a wedge fleet pattern"""
+        center_col = fleet_w // 2
         for row in range(fleet_h):
-            for col in range(fleet_w):
-                current_x = alien_w * col + x_offset
-                current_y = alien_h * row + y_offset
-                if col % 2 == 0 or row % 2 == 0:
-                    continue
-                self._create_alien(current_x, current_y)
+            for col in range(center_col - row, center_col + row + 1):
+                if 0 <= col < fleet_w:
+                 current_x = alien_w * col + x_offset
+                 current_y = alien_h * row + y_offset
+                 self._create_alien(current_x, current_y)
+    
+            
 
     def calculate_offsets(self, alien_w, alien_h, screen_w, fleet_w, fleet_h):
         """Find the empty space around the fleet so we can center it perfectly in the top half of the screen"""
