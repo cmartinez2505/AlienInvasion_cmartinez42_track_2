@@ -55,7 +55,7 @@ class Settings:
         self.bullet_speed = 7
         self.bullet_amount = 5
 
-        self.fleet_speed = 2
+        self.fleet_speed = 2.5
         self.fleet_drop_speed = 40
         self.alien_points = 50
 
