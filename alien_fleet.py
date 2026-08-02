@@ -38,9 +38,9 @@ class AlienFleet:
         for row in range(fleet_h):
             for col in range(center_col - row, center_col + row + 1):
                 if 0 <= col < fleet_w:
-                 current_x = alien_w * col + x_offset
-                 current_y = alien_h * row + y_offset
-                 self._create_alien(current_x, current_y)
+                    current_x = (alien_w * 1.3) * col + x_offset
+                    current_y = (alien_h * 1.3) * row + y_offset
+                    self._create_alien(current_x, current_y)
     
             
 
@@ -54,9 +54,9 @@ class AlienFleet:
         return x_offset,y_offset
 
     def calculate_fleet_size(self, alien_w, screen_w, alien_h, screen_h):
-        """Finds out how many aliens fit across the screen width and height"""
-        fleet_w = 9
-        fleet_h = 5
+        """How many aliens fit across the screen width and height"""
+        fleet_w = 13
+        fleet_h = 7
 
         if fleet_w % 2 == 0:
             fleet_w -= 1
