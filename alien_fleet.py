@@ -55,20 +55,16 @@ class AlienFleet:
 
     def calculate_fleet_size(self, alien_w, screen_w, alien_h, screen_h):
         """Finds out how many aliens fit across the screen width and height"""
-        fleet_w = (screen_w//alien_w)
-        fleet_h = ((screen_h /2)//alien_h)
+        fleet_w = 9
+        fleet_h = 5
 
         if fleet_w % 2 == 0:
             fleet_w -= 1
-        else:
-            fleet_w -= 2
 
-        if fleet_h % 2 == 0:
-            fleet_h -= 1
-        else:
-            fleet_h -= 2        
+        
+        
 
-        return int(fleet_w), int(fleet_h)
+        return int(fleet_w), fleet_h
 
     def _create_alien(self, current_x: int, current_y:int):
         """Make a single alien and add it to the fleet group so the game can keep track of it"""
