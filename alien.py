@@ -5,6 +5,8 @@ Purpose: Displays the alien on the screen and manages how the alien moves in the
 Starter Code Info: Course starter repository provided by Professor Gabriel Walters.
 Date: July 26, 2026
 """
+
+"""Module that manages a single alien's appearance and movement"""
 import pygame
 from pygame.sprite import Sprite
 from typing import TYPE_CHECKING

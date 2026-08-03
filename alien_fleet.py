@@ -5,6 +5,9 @@ Purpose: Controls on how my alien fleet is created, impacted, and managed throug
 Starter Code Info: Course starter repository provided by Professor Gabriel Walters.
 Date: July 26, 2026
 """
+
+
+"""Module for managing the creation, movement, and collision of the alien fleet"""
 import pygame
 from alien import Alien
 from typing import TYPE_CHECKING
