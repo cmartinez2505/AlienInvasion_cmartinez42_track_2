@@ -123,4 +123,5 @@ class AlienFleet:
         
 
     def check_destroyed_status(self):
+        """Check if the entire alien fleet has been destroyed"""
         return not self.fleet
