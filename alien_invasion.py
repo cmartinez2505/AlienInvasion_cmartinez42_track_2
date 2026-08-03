@@ -35,7 +35,7 @@ class AlienInvasion:
         self.screen = pygame.display.set_mode(
              (self.settings.screen_w,self.settings.screen_h)
              )
-        pygame.display.set_caption("Survivor vs Monsters - Track 2")
+        pygame.display.set_caption(self.settings.window_title)
 
         self.bg = pygame.image.load(self.settings.bg_file)
         self.bg = pygame.transform.scale(self.bg, 

@@ -15,6 +15,7 @@ class Settings:
     def __init__(self):
         """Set up the games starting numbers, images, and speeds"""
         self.name = str = 'Alien Invasion'
+        self.window_title = 'Survivor vs Monsters - Track 2'
         self.screen_w = 1200
         self.screen_h = 800
         self.FPS = 60 
