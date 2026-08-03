@@ -1,4 +1,10 @@
-"""Module to create a fleet of alien enemies"""
+"""
+Program Name: Survivor vs Monsters (Alien Invasion Project Reskined)
+Author: Chris Martinez
+Purpose: Controls on how my alien fleet is created, impacted, and managed throughout the game
+Starter Code Info: Course starter repository provided by Professor Gabriel Walters.
+Date: July 26, 2026
+"""
 import pygame
 from alien import Alien
 from typing import TYPE_CHECKING

@@ -1,4 +1,10 @@
-"""Module in charge of creating and managing aliens"""
+"""
+Program Name: Survivor vs Monsters (Alien Invasion Project Reskined)
+Author: Chris Martinez
+Purpose: Displays the alien on the screen and manages how the alien moves in the game
+Starter Code Info: Course starter repository provided by Professor Gabriel Walters.
+Date: July 26, 2026
+"""
 import pygame
 from pygame.sprite import Sprite
 from typing import TYPE_CHECKING
