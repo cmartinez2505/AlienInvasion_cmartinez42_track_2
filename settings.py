@@ -29,8 +29,8 @@ class Settings:
         self.ship_h = 60
 
         self.bullet_file = Path.cwd() / 'Assets' / 'images' / 'bullet.png'
-        self.laser_sound = Path.cwd() / 'Assets' / 'sound' / 'laser.mp3'
-        self.impact_sound = Path.cwd() / 'Assets' / 'sound' / 'impactSound.mp3'
+        self.laser_sound = Path.cwd() / 'Assets' / 'sound' / 'retro_bullet.mp3'
+        self.impact_sound = Path.cwd() / 'Assets' / 'sound' / 'impact.mp3'
 
         self.alien_file = Path.cwd() / 'Assets' / 'images' / 'monster_1.png'
         self.alien_w = 40
