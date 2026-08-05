@@ -17,6 +17,14 @@ class Button:
         self.image = pygame.image.load(self.settings.play_button_image_path).convert_alpha()
         self.rect = self.image.get_rect()
         self.rect.center = self.boundaries.center
+
+        self.image = pygame.image.load(self.settings.play_button_image_path).convert_alpha()
+        
+        self.image = pygame.transform.scale(
+            self.image, (self.settings.button_width, self.settings.button_height))
+        
+        self.rect = self.image.get_rect()
+        self.rect.center = self.boundaries.center
         
 
     

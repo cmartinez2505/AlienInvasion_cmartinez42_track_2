@@ -47,6 +47,8 @@ class Settings:
         self.font_file = Path.cwd() / 'Assets' / 'Fonts' / 'Orbitron' / 'Orbitron-Bold.ttf'
 
         self.play_button_image_path = Path.cwd() / 'Assets' / 'Images' / 'new_button.png'
+        self.button_width = 200
+        self.button_height = 200
 
     def initialize_dynamic_settings(self):
         """This sets up speed and count settings that change or reset as the game goes on"""
@@ -61,6 +63,7 @@ class Settings:
         self.fleet_speed = 2.5
         self.fleet_drop_speed = 40
         self.alien_points = 50
+
 
     def increase_difficulty(self):
          """Speeds up the ship, bullets, and aliens to make the game harder as the levels increase."""
