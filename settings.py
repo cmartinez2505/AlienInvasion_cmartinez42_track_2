@@ -46,6 +46,8 @@ class Settings:
         self.HUD_font_size = 20
         self.font_file = Path.cwd() / 'Assets' / 'Fonts' / 'Orbitron' / 'Orbitron-Bold.ttf'
 
+        self.play_button_image_path = Path.cwd() / 'Assets' / 'Images' / 'new_button.png'
+
     def initialize_dynamic_settings(self):
         """This sets up speed and count settings that change or reset as the game goes on"""
         self.ship_speed = 5
