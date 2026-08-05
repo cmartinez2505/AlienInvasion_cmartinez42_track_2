@@ -30,26 +30,26 @@ class Settings:
 
         self.bullet_file = Path.cwd() / 'Assets' / 'images' / 'bullet.png'
         self.laser_sound = Path.cwd() / 'Assets' / 'sound' / 'laser.mp3'
-        # self.impact_sound = Path.cwd() / 'Assets' / 'sound' / 'impactSound.mp3'
+        self.impact_sound = Path.cwd() / 'Assets' / 'sound' / 'impactSound.mp3'
 
         self.alien_file = Path.cwd() / 'Assets' / 'images' / 'monster_1.png'
         self.alien_w = 40
         self.alien_h = 40
         self.fleet_direction = 1
 
-        # self.button_w = 200
-        # self.button_h = 50
-        # self.button_color = (0,135,50)
+        self.button_w = 200
+        self.button_h = 50
+        self.button_color = (0,135,50)
 
-        # self.text_color = (255,255,255)
-        # self.button_font_size = 48
-        # self.HUD_font_size = 20
-        # self.font_file = Path.cwd() / 'Assets' / 'Fonts' / 'Silkscreen' / 'Silkscreen-Bold.ttf'
+        self.text_color = (255,255,255)
+        self.button_font_size = 48
+        self.HUD_font_size = 20
+        self.font_file = Path.cwd() / 'Assets' / 'Fonts' / 'Silkscreen' / 'Silkscreen-Bold.ttf'
 
     def initialize_dynamic_settings(self):
         """This sets up speed and count settings that change or reset as the game goes on"""
         self.ship_speed = 5
-        # self.starting_ship_count = 3
+        self.starting_ship_count = 3
 
         self.bullet_w = 25
         self.bullet_h = 80
