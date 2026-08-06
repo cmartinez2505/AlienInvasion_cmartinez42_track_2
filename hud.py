@@ -1,3 +1,12 @@
+"""
+Program Name: Survivor vs Monsters (Alien Invasion Project)
+Author: Chris Martinez
+Purpose: Manages the heads-up display (HUD) to show scores, levels, and remaining player lives
+Starter Code Info: Course starter repository provided by Professor Gabriel Walters.
+Date: August 5, 2026
+"""
+
+
 """The module to create and display the HUD for the scores"""
 import pygame.font
 #from alien_invasion import AlienInvasion

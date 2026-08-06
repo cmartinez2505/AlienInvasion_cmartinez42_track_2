@@ -1,3 +1,11 @@
+"""
+Program Name: Survivor vs Monsters (Alien Invasion Project)
+Author: Chris Martinez
+Purpose: Tracks and saves game data like player score, level, remaining lives, and high scores
+Starter Code Info: Course starter repository provided by Professor Gabriel Walters.
+Date: August 5, 2026
+"""
+
 #from pathlib import Path
 import json
 

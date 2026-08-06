@@ -4,6 +4,29 @@ Author: Chris Martinez
 Purpose: Handles the core game main game loop, event handling, and screen updates.
 Starter Code Info: Forked from the course starter repository provided by Professor Gabriel Walters.
 Date: July 26, 2026
+
+
+
+Asset Attributions:
+
+Images
+
+Name: Top Down Shooter Character (new_person.png), Author: "freestockimages", https://opengameart.org/content/top-down-shooter-character
+Name: File:Pixel art grass image.png (background_2.png), Author: "RayeChellMahela", https://commons.wikimedia.org/wiki/File:Pixel_art_grass_image.png
+Name: Virus and Bacteria . Cute cartoon character . Pro PNG () (monster_1.png), Author: "Puwadol Jaturawutthichai", https://www.vecteezy.com/png/17415542-virus-and-bacteria-cute-cartoon-character
+Name: Retro Game Bullet Sprite (bullet.png), Author: "No Author Listed", https://www.sprite-ai.art/gallery/retro-game-bullet-sprite-991e
+Name: Green play button icon on transparent background PNG (new_button.png), Author: "No Author Listed", https://similarpng.com/green-play-button-icon-on-transparent-background-png/
+
+Sounds
+
+Name: Damage sound effect (impact.mp3), Author: Raclure, https://freesound.org/people/Raclure/sounds/458867/
+Name: Retro Gun Shot (retro_bullet.mp3), Author: Jofae, https://freesound.org/people/Jofae/sounds/363698/
+
+Font
+
+Name: Orbitron (Orbitron-Bold.ttf), Author: Matt Mclnerney, https://fonts.google.com/specimen/Orbitron?query=Or&preview.script=Latn
+
+
 """
 
 

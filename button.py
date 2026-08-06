@@ -1,3 +1,11 @@
+"""
+Program Name: Survivor vs Monsters (Alien Invasion Project)
+Author: Chris Martinez
+Purpose: Handles custom button so players can click to start the game
+Starter Code Info: Course starter repository provided by Professor Gabriel Walters.
+Date: August 5, 2026
+"""
+
 """Module to create buttons"""
 import pygame
 from typing import TYPE_CHECKING
